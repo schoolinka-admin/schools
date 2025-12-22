@@ -9,7 +9,7 @@ export default function TCATPage() {
           <h1 className="text-3xl font-bold text-gray-900 tracking-tight">TCAT Insights</h1>
           <p className="text-gray-500 mt-1">Teacher Competency Assessment Tool analytics.</p>
         </div>
-        <button className="flex items-center gap-2 border border-gray-200 bg-white text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors shadow-sm text-sm font-medium">
+        <button className="flex items-center gap-2 border border-gray-200 bg-white text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors  text-sm font-medium">
             <Download className="h-4 w-4" />
             Export Report
         </button>
@@ -44,7 +44,7 @@ export default function TCATPage() {
 
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Competency Distribution */}
-        <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+        <div className="bg-white p-8 rounded-2xl border border-gray-200 ">
             <h3 className="text-lg font-bold text-gray-900 mb-8">Competency Distribution</h3>
             <div className="space-y-6 relative">
                  {/* Simple Vertical Bar Chart simulation */}
@@ -74,7 +74,7 @@ export default function TCATPage() {
         </div>
 
         {/* Recent Assessments Table */}
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+        <div className="bg-white rounded-2xl border border-gray-200  overflow-hidden flex flex-col">
             <div className="p-6 border-b border-gray-100 flex justify-between items-center">
                 <h3 className="text-lg font-bold text-gray-900">Recent Assessments</h3>
                 <button className="text-sm text-primary font-medium hover:underline">View All</button>

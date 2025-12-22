@@ -6,7 +6,7 @@ export default function SettingsPage() {
         <p className="text-gray-500">Manage your school profile and preferences.</p>
       </div>
 
-      <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+      <div className="bg-white p-6 rounded-xl border border-gray-100 ">
         <h2 className="text-lg font-bold text-gray-900 mb-6">School Profile</h2>
         <form className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -56,7 +56,7 @@ export default function SettingsPage() {
         </form>
       </div>
 
-      <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+      <div className="bg-white p-6 rounded-xl border border-gray-100 ">
         <h2 className="text-lg font-bold text-gray-900 mb-6">Admin Contact</h2>
         <div className="flex items-center gap-4 mb-6">
             <div className="h-16 w-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-xl">
@@ -81,12 +81,12 @@ export default function SettingsPage() {
          </div>
       </div>
 
-       <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+       <div className="bg-white p-6 rounded-xl border border-gray-100 ">
         <h2 className="text-lg font-bold text-gray-900 mb-4">Subscription</h2>
         <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border border-gray-200">
             <div>
                 <p className="font-medium text-gray-900">Premium Plan</p>
-                <p className="text-sm text-gray-500">Active until Dec 31, 2024</p>
+                <p className="text-sm text-gray-500">Active until Dec 31, {new Date().getFullYear()}</p>
             </div>
             <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Active</span>
         </div>
