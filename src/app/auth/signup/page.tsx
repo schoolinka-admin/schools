@@ -3,20 +3,27 @@
 import { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, Loader2, Building2, User, Phone } from 'lucide-react';
 import Link from 'next/link';
+import { api } from '@/services/api';
+import { useStore } from '@/store/useStore';
+
 
 export default function SignupPage() {
+  const { setAuth } = useStore();
   const [formData, setFormData] = useState({
     schoolName: '',
     adminName: '',
     email: '',
-    phone: '',
+    nationalNumber: '',
+    callingCode: "234",
     password: '',
     confirmPassword: '',
+    profileType: "school"
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [agreeToTerms, setAgreeToTerms] = useState(false);
+
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -24,7 +31,7 @@ export default function SignupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (formData.password !== formData.confirmPassword) {
       alert('Passwords do not match');
       return;
@@ -36,15 +43,36 @@ export default function SignupPage() {
     }
 
     setIsLoading(true);
-    
+
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    // In a real app, handle registration here
-    console.log('Signup attempt:', formData);
-    
+
+    // Register user
+    try {
+      const response = await api.auth.register({
+        schoolName: formData.schoolName,
+        adminName: formData.adminName,
+        email: formData.email,
+        nationalNumber: formData.nationalNumber,
+        callingCode: formData.callingCode,
+        password: formData.password,
+        profileType: formData.profileType,
+        name: formData.adminName
+      });
+
+      // Store token and user data in Zustand store
+      if (response.data && response.data.token) {
+        setAuth(response.data.token, response.data.user, response.data.school);
+      }
+
+      // Redirect to dashboard
+      // window.location.href = '/dashboard';
+    } catch (error) {
+      console.error('Failed to create account:', error);
+      alert('Failed to create account. Please try again.');
+    }
+
     setIsLoading(false);
-    // Redirect would happen here
   };
 
   return (
@@ -129,9 +157,9 @@ export default function SignupPage() {
               <input
                 type="tel"
                 id="phone"
-                name="phone"
+                name="nationalNumber"
                 required
-                value={formData.phone}
+                value={formData.nationalNumber}
                 onChange={handleChange}
                 placeholder="+234 800 123 4567"
                 className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"

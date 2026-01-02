@@ -4,7 +4,11 @@ import { useState } from 'react';
 import { Mail, Lock, Eye, EyeOff, Loader2, Building2 } from 'lucide-react';
 import Link from 'next/link';
 
+import { api } from '@/services/api';
+import { useStore } from '@/store/useStore';
+
 export default function LoginPage() {
+  const { setAuth } = useStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -14,15 +18,23 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    // In a real app, handle authentication here
-    console.log('Login attempt:', { email, password, rememberMe });
-    
-    setIsLoading(false);
-    // Redirect would happen here
+
+    try {
+      const response = await api.auth.login({ email, password });
+
+      // Store token and user data in Zustand store
+      if (response.data && response.data.token) {
+        setAuth(response.data.token, response.data.user, response.data.school);
+      }
+
+      // Force reload to dashboard to ensure Context picks up new token
+      window.location.href = '/dashboard';
+    } catch (error: any) {
+      console.error('Login failed:', error);
+      alert(error.response?.data?.message || 'Login failed. Please check your credentials.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

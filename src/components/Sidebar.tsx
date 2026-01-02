@@ -66,7 +66,6 @@ export function Sidebar() {
         {/* Footer (Version/Copyright) - Replaced Profile since it's in TopNav */}
         <div className="p-6 border-t border-white/10 text-xs text-blue-300 text-center">
             <p>&copy; {new Date().getFullYear()} Schoolinka Inc.</p>
-            <p className="mt-1 opacity-60">Version 1.0.2</p>
         </div>
       </div>
     </aside>
