@@ -1,12 +1,15 @@
 'use client';
 
 import { useStore } from "@/store/useStore";
-
 import { Building2, MapPin, Users, UserCheck, BookOpen } from "lucide-react";
+import { StatsSummary } from "@/types";
 
-export function SchoolOverview() {
+interface SchoolOverviewProps {
+    stats?: StatsSummary['overview'];
+}
+
+export function SchoolOverview({ stats }: SchoolOverviewProps) {
     const { schoolProfile } = useStore();
-
 
     if (!schoolProfile) return null;
 
@@ -32,7 +35,7 @@ export function SchoolOverview() {
                         <Users className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                        <p className="text-2xl font-bold text-white">48</p>
+                        <p className="text-2xl font-bold text-white">{stats?.teachersOnboarded || 0}</p>
                         <p className="text-xs font-medium text-blue-200 uppercase tracking-wide">
                             Teachers Onboarded
                         </p>
@@ -44,7 +47,7 @@ export function SchoolOverview() {
                         <UserCheck className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                        <p className="text-2xl font-bold text-white">36</p>
+                        <p className="text-2xl font-bold text-white">{stats?.activeTeachers || 0}</p>
                         <p className="text-xs font-medium text-blue-200 uppercase tracking-wide">
                             Active Teachers
                         </p>
@@ -56,7 +59,7 @@ export function SchoolOverview() {
                         <BookOpen className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                        <p className="text-2xl font-bold text-white">12</p>
+                        <p className="text-2xl font-bold text-white">{stats?.coursesAssigned || 0}</p>
                         <p className="text-xs font-medium text-blue-200 uppercase tracking-wide">
                             Courses Assigned
                         </p>

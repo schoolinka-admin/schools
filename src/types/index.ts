@@ -82,6 +82,11 @@ export interface StatsSummary {
         trend: number;
         isPositive: boolean;
     };
+    overview: {
+        teachersOnboarded: number;
+        activeTeachers: number;
+        coursesAssigned: number;
+    };
 }
 
 export interface ActivityTrend {

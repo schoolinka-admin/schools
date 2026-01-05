@@ -52,7 +52,7 @@ export default function Home() {
 
                 <div className="relative z-10 grid gap-8 p-8 lg:grid-cols-12 lg:p-10">
                     {/* Left: School Info */}
-                    <SchoolOverview />
+                    <SchoolOverview stats={stats?.overview} />
 
                     {/* Right: Term Overview */}
                     <TermOverview />
