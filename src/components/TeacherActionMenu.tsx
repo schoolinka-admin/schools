@@ -4,11 +4,11 @@ import { MoreHorizontal, UserX, RotateCcw, ShieldAlert, Mail } from 'lucide-reac
 import { useState, useRef, useEffect } from 'react';
 
 interface TeacherActionMenuProps {
-  teacherId: number;
+  teacherId: string;
   teacherName: string;
-  onDeactivate: (id: number) => void;
-  onResetPassword: (id: number) => void;
-  onResendInvite: (id: number) => void;
+  onDeactivate: (id: string) => void;
+  onResetPassword: (id: string) => void;
+  onResendInvite: (id: string) => void;
 }
 
 export function TeacherActionMenu({ teacherId, teacherName, onDeactivate, onResetPassword, onResendInvite }: TeacherActionMenuProps) {
@@ -36,35 +36,35 @@ export function TeacherActionMenu({ teacherId, teacherName, onDeactivate, onRese
 
       {isOpen && (
         <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-20 animate-in fade-in zoom-in-95 duration-100">
-           <div className="px-3 py-2 border-b border-gray-50">
-             <p className="text-xs font-medium text-gray-500 truncate">Actions for {teacherName.split(' ')[0]}</p>
-           </div>
-           
-           <button
-             onClick={() => { onResendInvite(teacherId); setIsOpen(false); }}
-             className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
-           >
-             <Mail className="h-4 w-4 text-gray-400" />
-             Resend Invite
-           </button>
-           
-           <button
-             onClick={() => { onResetPassword(teacherId); setIsOpen(false); }}
-             className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
-           >
-             <RotateCcw className="h-4 w-4 text-gray-400" />
-             Reset Password
-           </button>
+          <div className="px-3 py-2 border-b border-gray-50">
+            <p className="text-xs font-medium text-gray-500 truncate">Actions for {teacherName.split(' ')[0]}</p>
+          </div>
 
-           <div className="my-1 border-t border-gray-50"></div>
+          <button
+            onClick={() => { onResendInvite(teacherId); setIsOpen(false); }}
+            className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+          >
+            <Mail className="h-4 w-4 text-gray-400" />
+            Resend Invite
+          </button>
 
-           <button
-             onClick={() => { onDeactivate(teacherId); setIsOpen(false); }}
-             className="w-full text-left px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 flex items-center gap-2"
-           >
-             <UserX className="h-4 w-4" />
-             Deactivate
-           </button>
+          <button
+            onClick={() => { onResetPassword(teacherId); setIsOpen(false); }}
+            className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+          >
+            <RotateCcw className="h-4 w-4 text-gray-400" />
+            Reset Password
+          </button>
+
+          <div className="my-1 border-t border-gray-50"></div>
+
+          <button
+            onClick={() => { onDeactivate(teacherId); setIsOpen(false); }}
+            className="w-full text-left px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 flex items-center gap-2"
+          >
+            <UserX className="h-4 w-4" />
+            Deactivate
+          </button>
         </div>
       )}
     </div>

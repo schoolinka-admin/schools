@@ -1,9 +1,47 @@
+'use client';
+
 import { StatsCard } from "@/components/StatsCard";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { SchoolOverview } from "@/components/dashboard/SchoolOverview";
 import { TermOverview } from "@/components/dashboard/TermOverview";
+import { useEffect, useState } from "react";
+import { api } from "@/services/api";
+import { StatsSummary, ActivityTrend, TCATSummary } from "@/types";
 
 export default function Home() {
+    const [stats, setStats] = useState<StatsSummary | null>(null);
+    const [activity, setActivity] = useState<ActivityTrend | null>(null);
+    const [tcat, setTcat] = useState<TCATSummary | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const [statsData, activityData, tcatData] = await Promise.all([
+                    api.school.stats.summary(),
+                    api.school.stats.activity(),
+                    api.school.tcat.summary()
+                ]);
+                setStats(statsData);
+                setActivity(activityData);
+                setTcat(tcatData);
+            } catch (error) {
+                console.error("Failed to fetch dashboard data:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    // Helper to calculate bar height percentage
+    const getBarHeight = (value: number) => {
+        if (!activity) return 0;
+        const max = Math.max(...activity.data);
+        return max === 0 ? 0 : (value / max) * 100;
+    };
+
     return (
         <div className="space-y-8">
             {/* School Profile Overview Hero */}
@@ -21,22 +59,22 @@ export default function Home() {
                 </div>
             </div>
 
-            {/* Quick Stats Row (Optional Secondary Metrics) */}
+            {/* Quick Stats Row */}
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <StatsCard
                     title="Learning Activities"
-                    value="1,248"
+                    value={stats?.learningActivities.value.toLocaleString() || "0"}
                     icon={BookOpen}
-                    trend="+24%"
-                    trendUp={true}
+                    trend={`${stats?.learningActivities.trend}%`}
+                    trendUp={stats?.learningActivities.isPositive}
                     description="this month"
                 />
                 <StatsCard
                     title="Assessments Taken"
-                    value="85"
+                    value={stats?.assessmentsTaken.value.toLocaleString() || "0"}
                     icon={GraduationCap}
-                    trend="+12%"
-                    trendUp={true}
+                    trend={`${stats?.assessmentsTaken.trend}%`}
+                    trendUp={stats?.assessmentsTaken.isPositive}
                     description="total submissions"
                 />
                 {/* ... other stats ... */}
@@ -55,24 +93,26 @@ export default function Home() {
                         </select>
                     </div>
 
-                    {/* Placeholder Chart */}
+                    {/* Chart */}
                     <div className="h-80 flex items-end justify-between gap-2 px-4 pb-4 border-b border-gray-100 relative">
-                        {/* Y-axis labels would go here */}
                         <div className="absolute left-0 top-0 bottom-8 w-px bg-gray-100"></div>
                         <div className="absolute bottom-0 left-0 right-0 h-px bg-gray-100"></div>
 
-                        {/* Fake Bars */}
-                        {[40, 65, 45, 80, 55, 70, 60, 85, 90, 75, 65, 80].map((h, i) => (
-                            <div key={i} className="w-full bg-primary/10 hover:bg-primary/20 transition-colors rounded-t-sm relative group" style={{ height: `${h}%` }}>
+                        {activity?.data.map((h, i) => (
+                            <div key={i} className="w-full bg-primary/10 hover:bg-primary/20 transition-colors rounded-t-sm relative group" style={{ height: `${getBarHeight(h)}%` }}>
                                 <div className="absolute bottom-0 inset-x-0 h-0 group-hover:h-full bg-primary/20 transition-all duration-300"></div>
+                                {/* Tooltip */}
+                                <div className="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded transition-opacity">
+                                    {h}
+                                </div>
                             </div>
                         ))}
                     </div>
                     <div className="flex justify-between mt-4 text-xs text-gray-400">
-                        <span>Week 1</span>
-                        <span>Week 4</span>
-                        <span>Week 8</span>
-                        <span>Week 12</span>
+                        {/* Display a subset of labels or first/last */}
+                        {activity?.labels.map((label, i) => (
+                            (i % 3 === 0) && <span key={i}>{label}</span>
+                        ))}
                     </div>
                 </div>
 
@@ -84,39 +124,41 @@ export default function Home() {
                             <button className="text-sm text-primary font-medium hover:underline">View Report</button>
                         </div>
 
-                        <div className="space-y-4">
-                            <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-between">
+                        {tcat && (
+                            <div className="space-y-4">
+                                <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-between">
+                                    <div>
+                                        <p className="text-sm text-gray-500 mb-1">Avg. Competency</p>
+                                        <p className="text-xl font-bold text-secondary">{tcat.averageCompetency.score} <span className="text-sm font-normal text-gray-400">/ {tcat.averageCompetency.maxScore}</span></p>
+                                    </div>
+                                    <div className="h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
+                                        {tcat.averageCompetency.level}
+                                    </div>
+                                </div>
+
                                 <div>
-                                    <p className="text-sm text-gray-500 mb-1">Avg. Competency</p>
-                                    <p className="text-xl font-bold text-secondary">3.2 <span className="text-sm font-normal text-gray-400">/ 5.0</span></p>
+                                    <p className="text-sm font-medium text-gray-700 mb-3">Top Strength</p>
+                                    <div className="w-full bg-gray-100 rounded-full h-2 mb-1">
+                                        <div className="bg-blue-500 h-2 rounded-full" style={{ width: `${tcat.topStrength.score}%` }}></div>
+                                    </div>
+                                    <p className="text-xs text-gray-500 flex justify-between">
+                                        <span>{tcat.topStrength.category}</span>
+                                        <span>{tcat.topStrength.score}%</span>
+                                    </p>
                                 </div>
-                                <div className="h-10 w-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
-                                    B2
-                                </div>
-                            </div>
 
-                            <div>
-                                <p className="text-sm font-medium text-gray-700 mb-3">Top Strength</p>
-                                <div className="w-full bg-gray-100 rounded-full h-2 mb-1">
-                                    <div className="bg-blue-500 h-2 rounded-full" style={{ width: '85%' }}></div>
+                                <div>
+                                    <p className="text-sm font-medium text-gray-700 mb-3">Area for Growth</p>
+                                    <div className="w-full bg-gray-100 rounded-full h-2 mb-1">
+                                        <div className="bg-amber-500 h-2 rounded-full" style={{ width: `${tcat.areaForGrowth.score}%` }}></div>
+                                    </div>
+                                    <p className="text-xs text-gray-500 flex justify-between">
+                                        <span>{tcat.areaForGrowth.category}</span>
+                                        <span>{tcat.areaForGrowth.score}%</span>
+                                    </p>
                                 </div>
-                                <p className="text-xs text-gray-500 flex justify-between">
-                                    <span>Classroom Management</span>
-                                    <span>85%</span>
-                                </p>
                             </div>
-
-                            <div>
-                                <p className="text-sm font-medium text-gray-700 mb-3">Area for Growth</p>
-                                <div className="w-full bg-gray-100 rounded-full h-2 mb-1">
-                                    <div className="bg-amber-500 h-2 rounded-full" style={{ width: '45%' }}></div>
-                                </div>
-                                <p className="text-xs text-gray-500 flex justify-between">
-                                    <span>Digital Literacy</span>
-                                    <span>45%</span>
-                                </p>
-                            </div>
-                        </div>
+                        )}
                     </div>
                 </div>
             </div>
