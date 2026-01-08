@@ -109,3 +109,31 @@ export interface TCATSummary {
         score: number;
     };
 }
+export interface Course {
+    id: string;
+    name: string;
+    slug: string;
+    description: string;
+    price: number;
+    created_at: string;
+    avg_rating: number;
+    total_lessons: string;
+    categories: Array<{ name: string; slug: string }>;
+    poster?: string;
+    // Keep some optional fields from before if needed by UI placeholders
+    category?: string;
+    thumbnail?: string;
+    duration?: string;
+    level?: string;
+    status?: string;
+    updated_at?: string;
+}
+
+export interface CourseResponse {
+    docs: Course[];
+    total: number;
+    totalPages: number;
+    current: number;
+    prev: string | null;
+    next: string | null;
+}

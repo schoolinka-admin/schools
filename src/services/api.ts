@@ -1,5 +1,5 @@
 import axiosInstance from './axiosConfig';
-import { SchoolProfile, AcademicTerm, Teacher, TeacherStatus, TeacherLinkResponse, TeacherResponse, StatsSummary, ActivityTrend, TCATSummary } from '@/types';
+import { SchoolProfile, AcademicTerm, Teacher, TeacherStatus, TeacherLinkResponse, TeacherResponse, StatsSummary, ActivityTrend, TCATSummary, CourseResponse } from '@/types';
 
 
 
@@ -139,6 +139,12 @@ export const api = {
         },
         update: async (data: Partial<AcademicTerm>) => {
             const response = await axiosInstance.put<ApiResponse<AcademicTerm>>('/school/term', data);
+            return response.data.data;
+        },
+    },
+    courses: {
+        list: async (page = 1, limit = 10) => {
+            const response = await axiosInstance.get<ApiResponse<CourseResponse>>(`/courses?page=${page}&limit=${limit}`);
             return response.data.data;
         },
     },
