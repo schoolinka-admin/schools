@@ -147,5 +147,9 @@ export const api = {
             const response = await axiosInstance.get<ApiResponse<CourseResponse>>(`/courses?page=${page}&limit=${limit}`);
             return response.data.data;
         },
+        assign: async (data: { courseIds: string[]; teacherIds: string[]; deadline: string; notes?: string }) => {
+            const response = await axiosInstance.post<ApiResponse<void>>('/school/courses/assign', data);
+            return response.data;
+        },
     },
 };

@@ -38,12 +38,21 @@ export default function CoursesPage() {
 
     const handleAssign = async (courseIds: string[], teacherIds: string[], deadline: string) => {
         try {
-            // Assuming there's an assign endpoint. If not, we'll wait for user input.
-            // For now, let's just simulate the success.
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            alert(`Successfully assigned ${courseIds.length} course(s) to ${teacherIds.length} teacher(s) with deadline ${deadline}`);
-        } catch (error) {
+            const response = await api.courses.assign({
+                courseIds,
+                teacherIds,
+                deadline: new Date(deadline).toISOString(),
+            });
+
+            if (response.success) {
+                alert(response.message || `Successfully assigned ${courseIds.length} course(s) to ${teacherIds.length} teacher(s)`);
+            } else {
+                throw new Error(response.message || "Failed to assign courses");
+            }
+        } catch (error: any) {
             console.error("Assignment failed:", error);
+            alert(error.response?.data?.message || error.message || "An error occurred while assigning courses");
+            throw error; // Rethrow to allow modal to handle error state if needed
         }
     };
 

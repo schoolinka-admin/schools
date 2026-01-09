@@ -26,14 +26,19 @@ export function AssignCourseModal({ isOpen, onClose, onAssign, courses, teachers
     if (selectedCourses.length === 0 || selectedTeachers.length === 0 || !deadline) return;
 
     setIsLoading(true);
-    await onAssign(selectedCourses, selectedTeachers, deadline);
-    setIsLoading(false);
+    try {
+      await onAssign(selectedCourses, selectedTeachers, deadline);
 
-    // Reset form
-    setSelectedCourses([]);
-    setSelectedTeachers([]);
-    setDeadline('');
-    onClose();
+      // Only reset and close if successful
+      setSelectedCourses([]);
+      setSelectedTeachers([]);
+      setDeadline('');
+      onClose();
+    } catch (error) {
+      console.error("Form submission error:", error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const toggleSelection = (id: string, list: string[], setList: (ids: string[]) => void) => {
