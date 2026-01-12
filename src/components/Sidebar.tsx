@@ -8,7 +8,7 @@ const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Teachers', href: '/dashboard/teachers', icon: Users },
   { name: 'Courses', href: '/dashboard/courses', icon: BookOpen },
-  { name: 'TCAT', href: '/dashboard/tcat', icon: GraduationCap },
+  // { name: 'TCAT', href: '/dashboard/tcat', icon: GraduationCap },
   { name: 'Reports', href: '/dashboard/reports', icon: FileText },
   { name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
